@@ -1,0 +1,287 @@
+/* ============================================================
+   Responsive Layout (Tablet, Mobile & Print Resume)
+   ============================================================ */
+
+/* ---------- Tablet ---------- */
+@media (max-width: 960px) {
+  .hero-icon-wrap.pos-me { left: calc(50% - 260px); }
+  .hero-icon-wrap.pos-ps { left: calc(50% - 270px); }
+  .hero-icon-wrap.pos-ai { right: calc(50% - 260px); }
+  .hero-icon-wrap.pos-pr { right: calc(50% - 270px); }
+
+  .xp-win-shell {
+    grid-template-columns: 158px 1fr;
+  }
+
+  .motion-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Mobile & Small Screens ---------- */
+@media (max-width: 680px) {
+  :root {
+    --xp-taskbar-h: 44px;
+  }
+
+  .xp-desktop {
+    background-position: 42% bottom;
+  }
+
+  .khaled-hero {
+    height: min(54vh, 390px);
+    max-width: 96vw;
+  }
+
+  /* Frame Khaled symmetrically in a clean 2x2 around the upper half */
+  .hero-icon-wrap.pos-me { left: 18px; top: 9%; }
+  .hero-icon-wrap.pos-ps { left: 18px; top: 31%; }
+  .hero-icon-wrap.pos-ai { right: 18px; top: 9%; }
+  .hero-icon-wrap.pos-pr { right: 18px; top: 31%; }
+
+  .gloss-tile {
+    width: 62px;
+    height: 62px;
+    font-size: 27px;
+  }
+
+  .hover-pill {
+    font-size: 11px;
+    padding: 2px 8px;
+  }
+
+  /* Windows go full-width neatly above the taskbar on phones */
+  .xp-window {
+    top: 8px !important;
+    left: 6px !important;
+    right: 6px !important;
+    bottom: 8px !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0;
+  }
+
+  .xp-titlebar {
+    height: 36px;
+    cursor: default;
+  }
+
+  .xp-ctrl {
+    width: 26px;
+    height: 26px;
+  }
+
+  .xp-menubar {
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .xp-win-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .xp-taskpane {
+    display: none;
+  }
+
+  .xp-content {
+    padding: 14px 14px 18px;
+  }
+
+  .me-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 14px 0;
+  }
+
+  .me-banner-text {
+    padding-bottom: 4px;
+  }
+
+  .me-banner img {
+    height: 92px;
+    align-self: flex-end;
+  }
+
+  .strength-grid,
+  .proj-grid,
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .xp-icon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .xp-lightbox {
+    padding: 8px;
+  }
+
+  .xp-lightbox-stage {
+    padding: 12px 42px;
+  }
+
+  .xp-lightbox-nav {
+    width: 30px;
+    height: 44px;
+    font-size: 24px;
+  }
+
+  .xp-lightbox-nav.prev { left: 6px; }
+  .xp-lightbox-nav.next { right: 6px; }
+
+  .bp-flow {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    justify-items: center;
+  }
+
+  .bp-step-1,
+  .bp-step-2,
+  .bp-step-3,
+  .bp-step-4,
+  .bp-step-5 {
+    justify-self: center;
+    grid-column: auto;
+  }
+
+  .bp-step-3 { order: 3; }
+  .bp-step-4 { order: 4; }
+
+  .bp-node {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ba-pair {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .ba-arrow-h { display: none; }
+  .ba-arrow-v { display: block; }
+
+  .swatch-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .resume-paper {
+    padding: 20px 18px;
+  }
+
+  .zoom-group {
+    margin-left: 0;
+  }
+
+  /* Safe-area bottom padding on notched phones */
+  .xp-taskbar {
+    height: calc(var(--xp-taskbar-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .xp-start-btn {
+    padding: 0 16px 0 10px;
+    font-size: 15px;
+  }
+
+  .xp-tray {
+    padding: 0 7px;
+    gap: 5px;
+    font-size: 11px;
+  }
+
+  .tray-shortcuts {
+    gap: 2px;
+    padding-right: 4px;
+  }
+
+  .tray-icon-link {
+    width: 20px;
+    height: 20px;
+  }
+
+  .tray-chev {
+    display: none;
+  }
+
+  .xp-start-menu {
+    bottom: calc(var(--xp-taskbar-h) + env(safe-area-inset-bottom, 0px));
+    width: min(350px, 98vw);
+  }
+
+  .start-body {
+    grid-template-columns: 1.12fr 1fr;
+  }
+
+  .start-item {
+    padding: 9px 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 390px) {
+  .khaled-hero {
+    height: min(49vh, 330px);
+  }
+
+  .gloss-tile {
+    width: 56px;
+    height: 56px;
+    font-size: 24px;
+  }
+
+  .hero-icon-wrap.pos-me,
+  .hero-icon-wrap.pos-ps { left: 10px; }
+
+  .hero-icon-wrap.pos-ai,
+  .hero-icon-wrap.pos-pr { right: 10px; }
+}
+
+/* ---------- Clean Print / Save PDF for Resume ---------- */
+@media print {
+  body,
+  .xp-desktop {
+    background: #fff !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .khaled-hero,
+  .hero-icon-wrap,
+  .xp-taskbar,
+  .xp-start-menu,
+  .xp-ctx-menu,
+  .xp-lightbox,
+  .xp-window:not(#win-contact),
+  #win-contact .xp-titlebar,
+  #win-contact .xp-menubar,
+  #win-contact .resume-toolbar,
+  #win-contact .xp-statusbar,
+  #win-contact .contact-grid {
+    display: none !important;
+  }
+
+  #win-contact {
+    display: block !important;
+    position: static !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    width: auto !important;
+    height: auto !important;
+    background: #fff !important;
+  }
+
+  .resume-scroll {
+    padding: 0 !important;
+    background: #fff !important;
+    overflow: visible !important;
+  }
+
+  .resume-paper {
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: none !important;
+    font-size: 12pt !important;
+  }
+}

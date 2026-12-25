@@ -1,0 +1,719 @@
+/* ============================================================
+   Khaled Mostafa — Windows XP Luna Desktop Theme
+   ============================================================ */
+
+:root {
+  --xp-blue: #0054e3;
+  --xp-blue-dark: #003dd9;
+  --xp-blue-mid: #245edc;
+  --xp-taskbar-h: 38px;
+  --xp-cream: #ece9d8;
+  --xp-border-soft: #d1cebc;
+  --xp-menu-blue: #316ac5;
+  --xp-start-panel: #d3e5fa;
+
+  /* Khaled's signature brand palette */
+  --oxblood: #820101;
+  --maroon: #30020d;
+  --pink: #ff70b0;
+  --pink-deep: #ff4d9d;
+  --orange: #eb7d00;
+  --peach: #f8d6b0;
+
+  --ink: #1f1f1f;
+  --muted: #595959;
+  --font-xp: "Tahoma", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-xp);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow: hidden;
+  background: #245edc;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: #1458c4;
+}
+
+:focus-visible {
+  outline: 2px solid #ffe066;
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Desktop & Bliss Wallpaper ---------- */
+.xp-desktop {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #245edc url("../assets/bliss-bg.jpg") center bottom / cover no-repeat;
+  overflow: hidden;
+  user-select: none;
+}
+
+.xp-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ---------- Centered Khaled Hero Cutout ---------- */
+.khaled-hero {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  height: clamp(280px, 66vh, 560px);
+  width: auto;
+  max-width: 92vw;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 16px 28px rgba(0, 18, 42, 0.34));
+  transition: filter 0.25s ease;
+  animation: khaledRiseUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes khaledRiseUp {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(105%) scale(0.96);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+.xp-desktop.window-open .khaled-hero {
+  filter: drop-shadow(0 16px 28px rgba(0, 18, 42, 0.28)) brightness(0.92);
+}
+
+/* ---------- Pure Floating Glossy Icons ---------- */
+.hero-icon-wrap {
+  position: absolute;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-icon-wrap.pos-me {
+  left: calc(50% - clamp(150px, 24vw, 310px));
+  top: clamp(12%, 18vh, 22%);
+  animation:
+    xpOrbitMe 1.45s cubic-bezier(0.32, 0.72, 0.22, 1) 0.15s both,
+    xpFloat 5.4s ease-in-out 1.65s infinite alternate;
+}
+
+.hero-icon-wrap.pos-ps {
+  left: calc(50% - clamp(158px, 25vw, 320px));
+  top: clamp(46%, 51vh, 56%);
+  animation:
+    xpOrbitPs 1.45s cubic-bezier(0.32, 0.72, 0.22, 1) 0.27s both,
+    xpFloat 5.4s ease-in-out 1.8s infinite alternate;
+}
+
+.hero-icon-wrap.pos-ai {
+  right: calc(50% - clamp(150px, 24vw, 310px));
+  top: clamp(12%, 18vh, 22%);
+  animation:
+    xpOrbitAi 1.45s cubic-bezier(0.32, 0.72, 0.22, 1) 0.39s both,
+    xpFloat 5.4s ease-in-out 1.95s infinite alternate;
+}
+
+.hero-icon-wrap.pos-pr {
+  right: calc(50% - clamp(158px, 25vw, 320px));
+  top: clamp(46%, 51vh, 56%);
+  animation:
+    xpOrbitPr 1.45s cubic-bezier(0.32, 0.72, 0.22, 1) 0.51s both,
+    xpFloat 5.4s ease-in-out 2.1s infinite alternate;
+}
+
+/* Each icon cycles through neighboring positions around Khaled, then stops in its home spot */
+@keyframes xpOrbitMe {
+  0%   { opacity: 0; transform: translate(22vw, 18vh) scale(0.35); }
+  22%  { opacity: 1; transform: translate(36vw, 0vh) scale(0.85); }
+  52%  { opacity: 1; transform: translate(36vw, 24vh) scale(0.95); }
+  78%  { opacity: 1; transform: translate(0vw, 24vh) scale(1.04); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+@keyframes xpOrbitAi {
+  0%   { opacity: 0; transform: translate(-22vw, 18vh) scale(0.35); }
+  22%  { opacity: 1; transform: translate(0vw, 24vh) scale(0.85); }
+  52%  { opacity: 1; transform: translate(-36vw, 24vh) scale(0.95); }
+  78%  { opacity: 1; transform: translate(-36vw, 0vh) scale(1.04); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+@keyframes xpOrbitPr {
+  0%   { opacity: 0; transform: translate(-22vw, -12vh) scale(0.35); }
+  22%  { opacity: 1; transform: translate(-36vw, 0vh) scale(0.85); }
+  52%  { opacity: 1; transform: translate(-36vw, -24vh) scale(0.95); }
+  78%  { opacity: 1; transform: translate(0vw, -24vh) scale(1.04); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+@keyframes xpOrbitPs {
+  0%   { opacity: 0; transform: translate(22vw, -12vh) scale(0.35); }
+  22%  { opacity: 1; transform: translate(0vw, -24vh) scale(0.85); }
+  52%  { opacity: 1; transform: translate(36vw, -24vh) scale(0.95); }
+  78%  { opacity: 1; transform: translate(36vw, 0vh) scale(1.04); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+@keyframes xpIconSpinIn {
+  0%   { rotate: -360deg; }
+  85%  { rotate: 12deg; }
+  100% { rotate: 0deg; }
+}
+
+@keyframes xpFloat {
+  from { transform: translateY(0); }
+  to { transform: translateY(-7px); }
+}
+
+.hero-icon-wrap .gloss-tile {
+  transition: transform 0.18s cubic-bezier(0.2, 0.85, 0.3, 1),
+              box-shadow 0.18s ease,
+              filter 0.18s ease;
+  animation: xpIconSpinIn 1.45s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+
+.hero-icon-wrap.pos-me .gloss-tile { animation-delay: 0.15s; }
+.hero-icon-wrap.pos-ps .gloss-tile { animation-delay: 0.27s; }
+.hero-icon-wrap.pos-ai .gloss-tile { animation-delay: 0.39s; }
+.hero-icon-wrap.pos-pr .gloss-tile { animation-delay: 0.51s; }
+
+.hero-icon-wrap:hover .gloss-tile,
+.hero-icon-wrap:focus-visible .gloss-tile {
+  transform: scale(1.1);
+  filter: brightness(1.08);
+  box-shadow:
+    0 14px 30px rgba(0, 20, 60, 0.5),
+    0 0 0 3px rgba(255, 255, 255, 0.72),
+    inset 0 2px 4px rgba(255, 255, 255, 0.8),
+    inset 0 -5px 10px rgba(0, 0, 0, 0.45);
+}
+
+.hero-icon-wrap:active .gloss-tile {
+  transform: scale(0.97);
+}
+
+/* Hover-only label pill (keeps the desktop pure like the mockup) */
+.hover-pill {
+  margin-top: 8px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: rgba(14, 34, 72, 0.84);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.hero-icon-wrap:hover .hover-pill,
+.hero-icon-wrap:focus-visible .hover-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Glossy Y2K / XP App Tiles ---------- */
+.gloss-tile {
+  position: relative;
+  width: clamp(68px, 8.2vw, 96px);
+  height: clamp(68px, 8.2vw, 96px);
+  border-radius: 22%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(30px, 3.6vw, 44px);
+  letter-spacing: -0.045em;
+  overflow: hidden;
+  box-shadow:
+    0 12px 26px rgba(0, 18, 48, 0.42),
+    inset 0 2px 3px rgba(255, 255, 255, 0.75),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+}
+
+.gloss-tile::before {
+  content: "";
+  position: absolute;
+  left: -14%;
+  right: -14%;
+  top: -8%;
+  height: 54%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.08) 100%);
+  pointer-events: none;
+}
+
+.gloss-tile::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 19%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+}
+
+.gloss-tile span {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.gloss-tile.sm {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  font-size: 12px;
+  border-width: 1px;
+  flex: none;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.gloss-tile.sm::after,
+.gloss-tile.xs::after {
+  display: none;
+}
+
+.gloss-tile.xs {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  font-size: 9px;
+  border-width: 1px;
+  flex: none;
+  box-shadow: none;
+}
+
+.tile-me {
+  background: radial-gradient(circle at 30% 24%, #00e6dc 0%, #006670 52%, #00181f 100%);
+  color: #63fff8;
+  border-color: rgba(110, 255, 248, 0.78);
+}
+
+.tile-ps {
+  background: radial-gradient(circle at 30% 24%, #1f8dff 0%, #002e6b 55%, #001029 100%);
+  color: #55bfff;
+  border-color: rgba(102, 199, 255, 0.75);
+}
+
+.tile-ai {
+  background: radial-gradient(circle at 30% 24%, #ff9324 0%, #6b2200 54%, #240700 100%);
+  color: #ffab3d;
+  border-color: rgba(255, 188, 89, 0.82);
+}
+
+.tile-pr {
+  background: radial-gradient(circle at 30% 24%, #a855ff 0%, #3b009c 55%, #160040 100%);
+  color: #d6b8ff;
+  border-color: rgba(210, 168, 255, 0.8);
+}
+
+.tile-cv {
+  background: radial-gradient(circle at 30% 24%, #ff4d4d 0%, #8f0c0c 58%, #360000 100%);
+  color: #ffe8e8;
+  border-color: rgba(255, 175, 175, 0.8);
+}
+
+/* ---------- Windows XP Luna Taskbar ---------- */
+.xp-taskbar {
+  position: relative;
+  z-index: 50;
+  flex: none;
+  height: var(--xp-taskbar-h);
+  display: flex;
+  align-items: stretch;
+  background: linear-gradient(180deg, #3168d5 0%, #4993e6 10%, #2157d7 34%, #2663e0 78%, #1941a5 100%);
+  border-top: 1px solid #59a5f5;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.28);
+}
+
+.xp-start-btn {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 22px 0 12px;
+  border: 0;
+  border-radius: 0 14px 14px 0 / 0 19px 19px 0;
+  background: linear-gradient(180deg, #5eb94f 0%, #3f9e31 20%, #3a932d 76%, #2c7a21 100%);
+  color: #fff;
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.4), 2px 0 6px rgba(0, 0, 0, 0.28);
+}
+
+.xp-start-btn:hover {
+  filter: brightness(1.06);
+}
+
+.xp-start-btn.open {
+  background: linear-gradient(180deg, #2e7b22 0%, #3a932d 45%, #4ba93d 100%);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.xp-task-list {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  overflow-x: auto;
+  min-width: 0;
+  scrollbar-width: none;
+}
+
+.xp-task-list::-webkit-scrollbar {
+  display: none;
+}
+
+.xp-task-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  max-width: 180px;
+  min-width: 0;
+  flex: 0 1 auto;
+  padding: 0 10px;
+  border-radius: 3px;
+  border: 1px solid #1c4fa9;
+  background: linear-gradient(180deg, #3c81f3 0%, #2d6ce0 100%);
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.xp-task-tab .tab-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xp-task-tab.active {
+  background: linear-gradient(180deg, #1b4cb8 0%, #1744a6 100%);
+  border-color: #0d2d75;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+  font-weight: 700;
+}
+
+.xp-tray {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 0 8px;
+  background: linear-gradient(180deg, #16adf0 0%, #0e8eea 14%, #0b83dc 75%, #0d6fc4 100%);
+  border-left: 1px solid #0959a4;
+  color: #fff;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 1px 0 2px rgba(255, 255, 255, 0.28);
+}
+
+.tray-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 4px;
+  border-right: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.tray-icon-link {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  transition: transform 0.14s ease, background 0.14s ease, filter 0.14s ease;
+}
+
+.tray-icon-link:hover,
+.tray-icon-link:focus-visible {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px) scale(1.12);
+  filter: brightness(1.08);
+  outline: none;
+}
+
+.tray-icon-link svg {
+  display: block;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+
+.tray-chev {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #74d2ff 0%, #1479ca 100%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* ---------- Start Menu ---------- */
+.xp-start-menu {
+  position: absolute;
+  left: 0;
+  bottom: var(--xp-taskbar-h);
+  width: min(372px, 96vw);
+  z-index: 70;
+  border-radius: 9px 9px 0 0;
+  border: 2px solid var(--xp-blue);
+  border-bottom: 0;
+  overflow: hidden;
+  box-shadow: 4px -6px 24px rgba(0, 0, 0, 0.38);
+  display: none;
+  animation: xpSlideUp 0.14s ease-out;
+}
+
+.xp-start-menu.open {
+  display: block;
+}
+
+@keyframes xpSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.start-head {
+  background: linear-gradient(180deg, #1868d8 0%, #3f92f1 20%, #1762ce 100%);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.45);
+  border-bottom: 2px solid #e58c1e;
+}
+
+.start-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 5px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, #2774c9, #0e3a7a);
+  overflow: hidden;
+  flex: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+.start-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+}
+
+.start-head-sub {
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.start-body {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  background: #fff;
+}
+
+.start-col-left {
+  padding: 6px 0;
+  border-right: 1px solid #c8d8f0;
+  display: flex;
+  flex-direction: column;
+}
+
+.start-col-right {
+  padding: 6px 0;
+  background: var(--xp-start-panel);
+  display: flex;
+  flex-direction: column;
+}
+
+.start-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.start-item:hover,
+.start-item:focus-visible {
+  background: #2f71cd;
+  color: #fff;
+  outline: none;
+}
+
+.start-item:hover .start-sub,
+.start-item:focus-visible .start-sub {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.start-item svg {
+  flex: none;
+}
+
+.start-sub {
+  font-size: 11px;
+  color: #666;
+}
+
+.start-divider {
+  margin: 4px 8px;
+  border-top: 1px solid #9ec1ef;
+}
+
+.start-foot {
+  background: linear-gradient(180deg, #3c88e7 0%, #1d64cc 100%);
+  padding: 7px 12px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid #6ba8f6;
+}
+
+/* ---------- Classic Windows XP Right-Click Context Menu ---------- */
+.xp-ctx-menu {
+  position: fixed;
+  z-index: 95;
+  min-width: 210px;
+  background: #ffffff;
+  border: 1px solid #aca899;
+  padding: 2px;
+  box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+  display: none;
+  font-family: var(--font-xp);
+}
+
+.xp-ctx-menu.open {
+  display: block;
+}
+
+.xp-ctx-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 18px 5px 7px;
+  border: 0;
+  background: transparent;
+  color: #000;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.xp-ctx-item:hover,
+.xp-ctx-item:focus-visible {
+  background: var(--xp-menu-blue);
+  color: #ffffff;
+  outline: none;
+}
+
+.xp-ctx-icon {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.xp-ctx-sep {
+  height: 1px;
+  background: #aca899;
+  margin: 3px 2px;
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-start-menu {
+    animation: none;
+  }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="g" cx="30%" cy="24%" r="75%">
+      <stop offset="0%" stop-color="#00e6dc"/>
+      <stop offset="55%" stop-color="#006670"/>
+      <stop offset="100%" stop-color="#00181f"/>
+    </radialGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#g)" stroke="#63fff8" stroke-width="3"/>
+  <text x="32" y="42" text-anchor="middle" fill="#63fff8" font-family="Segoe UI,Tahoma,sans-serif" font-size="28" font-weight="800" letter-spacing="-1">Me</text>
+</svg>
